@@ -1,0 +1,30 @@
+name: Create Issue
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Issue title'
+        required: true
+      body:
+        description: 'Issue body'
+        required: false
+
+jobs:
+  create_issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub Issue
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          script: |
+            const title = '${{ github.event.inputs.title }}';
+            const body = '${{ github.event.inputs.body }}' || '';
+            
+            await github.rest.issues.create({
+              owner: 'pca-tax',
+              repo: 'leg',
+              title: title,
+              body: body
+            });
